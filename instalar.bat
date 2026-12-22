@@ -22,7 +22,7 @@ echo.
 echo    [1/4] Python            (solo si falta en tu equipo)
 echo    [2/4] Entorno y librerias (yt-dlp)
 echo    [3/4] FFmpeg            (para convertir a MP3)
-echo    [4/4] Icono en el escritorio
+echo    [4/4] Iconos de terminal y ventana grafica
 echo.
 echo  No necesitas hacer nada. Puede tardar unos minutos
 echo  si es la primera vez (descarga unos 110 MB en total).
@@ -98,17 +98,36 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
+"%VPY%" -c "import tkinter"
+if errorlevel 1 (
+    echo  [X] Python no incluye Tkinter, necesario para la interfaz grafica.
+    echo      Repara Python o instala una version que incluya Tcl/Tk y vuelve a ejecutar.
+    pause
+    exit /b 1
+)
 echo.
 
 rem ============================================================
 rem [3/4] FFMPEG
 rem ============================================================
 if exist "%~dp0ffmpeg\bin\ffmpeg.exe" (
+    "%~dp0ffmpeg\bin\ffmpeg.exe" -version >nul 2>&1
+    if errorlevel 1 (
+        echo  [X] El FFmpeg local existe pero no se puede ejecutar.
+        pause
+        exit /b 1
+    )
     echo  [3/4] FFmpeg ya esta instalado en el proyecto.
     goto :shortcut
 )
 where.exe ffmpeg >nul 2>&1
 if not errorlevel 1 (
+    ffmpeg -version >nul 2>&1
+    if errorlevel 1 (
+        echo  [X] FFmpeg esta en PATH pero no se puede ejecutar.
+        pause
+        exit /b 1
+    )
     echo  [3/4] FFmpeg ya esta disponible en el sistema.
     goto :shortcut
 )
@@ -153,14 +172,14 @@ rem ============================================================
 rem [4/4] ACCESO DIRECTO EN EL ESCRITORIO
 rem ============================================================
 :shortcut
-echo  [4/4] Creando el acceso directo en el escritorio...
+echo  [4/4] Creando accesos directos en el escritorio...
 set "YT2MP3_DIR=%~dp0"
-powershell -NoProfile -Command "try { $ws = New-Object -ComObject WScript.Shell; $desktop = [Environment]::GetFolderPath('Desktop'); $lnk = Join-Path $desktop 'YT2MP3.lnk'; $s = $ws.CreateShortcut($lnk); $s.TargetPath = Join-Path $env:YT2MP3_DIR 'yt2mp3.bat'; $s.WorkingDirectory = $env:YT2MP3_DIR; $s.IconLocation = Join-Path $env:YT2MP3_DIR 'icon.ico'; $s.Description = 'Descargador de YouTube a MP3'; $s.Save(); exit 0 } catch { exit 1 }"
+powershell -NoProfile -Command "try { $ws = New-Object -ComObject WScript.Shell; $desktop = [Environment]::GetFolderPath('Desktop'); foreach ($item in @(@{Name='YT2MP3'; File='yt2mp3.bat'; Args=''}, @{Name='YT2MP3 Interfaz'; File='yt2mp3-gui.bat'; Args=''})) { $lnk = Join-Path $desktop ($item.Name + '.lnk'); $s = $ws.CreateShortcut($lnk); $s.TargetPath = Join-Path $env:YT2MP3_DIR $item.File; $s.Arguments = $item.Args; $s.WorkingDirectory = $env:YT2MP3_DIR; $s.IconLocation = Join-Path $env:YT2MP3_DIR 'icon.ico'; $s.Description = 'Descargador de YouTube a MP3'; $s.Save() }; exit 0 } catch { exit 1 }"
 if errorlevel 1 (
     echo  [!] No se pudo crear el acceso directo automaticamente.
-    echo      Puedes usar la app con doble clic en yt2mp3.bat
+    echo      Usa yt2mp3.bat para terminal o yt2mp3-gui.bat para la interfaz.
 ) else (
-    echo        Acceso directo "YT2MP3" creado en tu escritorio.
+    echo        Accesos de terminal e interfaz creados en tu escritorio.
 )
 
 echo.
@@ -168,15 +187,15 @@ echo  ============================================================
 echo                 INSTALACION COMPLETADA
 echo  ============================================================
 echo.
-echo  Ya puedes cerrar esta ventana y abrir la app haciendo
-echo  doble clic en el icono YT2MP3 de tu escritorio.
+echo  Abre YT2MP3 para la terminal o YT2MP3 Interfaz
+echo  para la ventana grafica.
 echo.
 echo  Para actualizar la app en el futuro, vuelve a ejecutar
 echo  instalar.bat (no descarga nada de nuevo salvo novedades).
 echo.
-choice /C SN /N /M "Quieres abrir YT2MP3 ahora? [S/N] "
+choice /C GN /N /M "Quieres abrir la interfaz grafica ahora? [G/N] "
 if errorlevel 2 goto :fin
-start "YT2MP3" "%~dp0yt2mp3.bat"
+start "YT2MP3 Interfaz" "%~dp0yt2mp3-gui.bat"
 
 :fin
 echo.
