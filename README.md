@@ -1,111 +1,217 @@
-# YT2MP3
+# YT2MP3 — Descargador de YouTube a MP3
 
-Aplicación para convertir vídeos individuales o listas de YouTube a archivos MP3 con [yt-dlp](https://github.com/yt-dlp/yt-dlp) y FFmpeg. Incluye una interfaz gráfica de escritorio para Windows y una interfaz de terminal.
+Descarga vídeos y playlists de YouTube como **MP3** desde una interfaz moderna en tu navegador.
+Sin terminal, sin cuentas y sin subir nada a internet: la aplicación corre en tu propio PC.
 
-> Usa la aplicación únicamente con contenido que tengas derecho a descargar. Comprueba las condiciones aplicables al contenido, a YouTube y a las herramientas que instales.
+![Interfaz de YT2MP3 en modo oscuro](docs/captura-oscuro.png)
 
-## Funciones
+## ¿Qué incluye?
 
-- Interfaz gráfica con cola secuencial, destino configurable y calidad MP3 de 128, 192, 256 o 320 kbps.
-- Por defecto descarga el vídeo/canción individual. La opción de listas completas comienza desmarcada.
-- Progreso porcentual y estado de cada elemento, errores resumidos y cancelación de la descarga activa y las siguientes.
-- Botón para abrir el destino y botón para abrir la terminal en una ventana separada.
-- Temas de día y noche en azul petróleo y cobre; guarda las preferencias localmente.
-- Pegado con el botón **Pegar ahora** y vigilancia opcional del portapapeles en Windows. Al activarla, la aplicación añade URL nuevas de YouTube copiadas y se trae al frente. La vigilancia está activada por defecto en la configuración actual y puede desactivarse desde la interfaz.
-- Interfaz de terminal conservada, con varias URL, listas y hasta cuatro procesos en paralelo.
-- Instalador de Windows que prepara el entorno, yt-dlp y FFmpeg, y crea accesos separados a la terminal y a la GUI.
+- **Interfaz web local** que se abre sola en tu navegador (Chrome, Edge, Firefox…)
+- **Varios enlaces a la vez**: pega todas las URLs que quieras y se analizan en paralelo
+- **Vista previa** con miniatura, título, canal y duración
+- Si un enlace incluye **vídeo + playlist**, eliges *solo esta canción* o la *playlist completa*
+- **Cola de descargas** con progreso en vivo (porcentaje, velocidad y tiempo restante)
+- Cancelar, reintentar y limpiar descargas terminadas
+- **Calidad MP3** seleccionable: 320, 192 o 128 kbps
+- **Carátula y etiquetas** incrustadas en el MP3 (título, artista y portada)
+- **Carpeta de salida** a tu gusto, con el selector nativo de Windows
+- **Tema oscuro y claro** con un interruptor (recuerda tu elección)
+- Hasta **4 descargas en paralelo**
+- Botón **Salir** que apaga la aplicación limpiamente
 
-## Instalación en Windows
+| Modo oscuro | Modo claro |
+|---|---|
+| ![Modo oscuro](docs/captura-oscuro.png) | ![Modo claro](docs/captura-claro.png) |
 
-1. Descarga el repositorio desde **Code → Download ZIP** y extrae la carpeta, o clónalo con Git.
-2. Ejecuta `instalar.bat` desde la carpeta del proyecto.
-3. El instalador comprueba Python y Tkinter, crea `.venv`, instala/actualiza yt-dlp, comprueba o instala FFmpeg y crea los accesos **YT2MP3** y **YT2MP3 Interfaz** en el Escritorio.
-4. Al final puedes abrir la interfaz gráfica. También puedes iniciar cada modo desde los accesos o con los BAT de esta carpeta.
+## Instalación en 3 pasos
 
-El instalador usa Python de usuario y no requiere elevación como administrador. Si falta Python, intenta instalarlo con `winget` y después desde python.org. Descarga FFmpeg desde las fuentes definidas en `instalar.bat` cuando no encuentra uno utilizable en el equipo.
+1. Descarga el proyecto: botón verde **Code → Download ZIP** y descomprímelo donde quieras
+   (por ejemplo, en tu carpeta de usuario).
+2. Entra en la carpeta y haz doble clic en **`instalar.bat`**.
+3. Espera a que termine. En el escritorio aparecerán **dos iconos** listos para usar.
 
-Para actualizar yt-dlp y reparar los accesos, vuelve a ejecutar `instalar.bat`. Si cambias de ubicación el proyecto, ejecútalo de nuevo para que los accesos apunten a la nueva ruta.
+El instalador se encarga de todo por ti:
 
-## Uso de la interfaz gráfica
+- Instala **Python** si no está en el equipo (sin permisos de administrador)
+- Crea un **entorno virtual** con **yt-dlp**
+- Descarga **FFmpeg** en la carpeta del proyecto (necesario para convertir a MP3)
+- Crea los **accesos directos** del escritorio con sus iconos
 
-Abre **YT2MP3 Interfaz** o ejecuta `yt2mp3-gui.bat`.
+> 💡 Si Windows muestra *"Windows protegió tu PC"* (SmartScreen) al ejecutar el instalador,
+> pulsa **Más información → Ejecutar de todas formas**. Es el aviso estándar para archivos
+> recién descargados y no significa que haya un problema.
 
-1. Pega una o más URL, una por línea, o copia una URL para que la vigilancia del portapapeles la añada.
-2. Elige la carpeta de salida y la calidad MP3.
-3. Deja **Incluir listas completas** desmarcado para procesar elementos individuales. Actívalo para que las URL de listas descarguen todos sus elementos.
-4. Pulsa **Iniciar descarga**. La tabla muestra estado y porcentaje por elemento.
-5. Puedes cancelar la cola o abrir la carpeta de destino. Una carpeta inexistente se crea al iniciar la descarga tras confirmarlo.
+La primera instalación descarga unos **110 MB** (Python y FFmpeg). Las siguientes veces
+`instalar.bat` solo actualiza yt-dlp, así que tarda unos segundos.
 
-**Pegar ahora** procesa el texto que ya esté en el portapapeles. La vigilancia automática se puede activar o desactivar en la misma ventana. Esta función observa el portapapeles mientras la aplicación está abierta; solo extrae URL de `youtube.com` y `youtu.be` y no envía el contenido del portapapeles a ningún servicio.
+## Los dos iconos del escritorio
 
-Las preferencias de tema, carpeta, calidad, listas y vigilancia se guardan en `%USERPROFILE%\.yt2mp3\settings.json`.
+| Icono | Qué hace | Para quién |
+|---|---|---|
+| **YT2MP3** | Abre la interfaz web en tu navegador | La forma fácil y recomendada |
+| **YT2MP3 (Terminal)** | Abre la versión clásica en una ventana de texto | Quien prefiera pegar URLs y pulsar Enter |
 
-## Uso de la terminal
+Los dos usan el mismo motor de descarga y la misma carpeta de música. Puedes usar el que
+más te guste, o ambos.
 
-Ejecuta `yt2mp3.bat` y sigue las indicaciones:
+La primera vez que abras la interfaz web verás la pantalla de bienvenida:
 
-- Introduce una carpeta de salida o pulsa Enter para usar `Música descargada` dentro del proyecto.
-- Escribe una URL por línea. Una línea vacía empieza la cola.
-- Un enlace que incluya una canción y una lista pregunta si quieres descargar **solo esta canción como un archivo MP3** o **la lista completa como archivos MP3**.
-- Al finalizar muestra el resultado por URL y permite continuar, cambiar la carpeta o salir.
+![Pantalla inicial de YT2MP3](docs/captura-inicio.png)
 
-También puedes iniciar la terminal desde el botón **Abrir terminal** de la GUI.
+## Cómo se usa la interfaz web
 
-## Requisitos y compatibilidad
+### 1. Pega tus enlaces
 
-- Windows 10/11 para el instalador y los accesos directos incluidos.
-- Python 3.10 o posterior para ejecución manual; el instalador detecta/instala Python 3.14.
-- Tkinter para la interfaz gráfica (incluido en la distribución de Python usada por el instalador).
-- yt-dlp, instalado en el entorno virtual por `requirements.txt`.
-- FFmpeg para convertir el audio a MP3. El programa busca primero `ffmpeg\bin` y `ffmpeg` dentro del proyecto y después el `PATH`.
+Copia una o varias URLs de YouTube y pégalas en el cuadro de texto (una por línea o
+separadas por espacios). Después pulsa **Analizar y añadir** (o `Ctrl + Enter`).
 
-La aplicación de terminal y el backend usan Python, por lo que pueden ejecutarse manualmente en otros sistemas con Python, Tkinter y FFmpeg disponibles. El instalador, los BAT, los accesos de escritorio y la integración del portapapeles están pensados para Windows.
+### 2. Elige qué descargar
+
+Cada enlace aparece como una tarjeta con su miniatura. Si la URL contiene un vídeo dentro
+de una playlist, verás dos opciones:
+
+- **Solo esta canción** — descarga únicamente ese vídeo
+- **Playlist completa (N)** — descarga las N canciones de la lista
+
+Pulsa **Añadir a la cola** en las tarjetas que quieras descargar.
+
+### 3. Sigue la cola
+
+La cola muestra cada descarga con su estado: *En espera*, *Descargando*, *Convirtiendo*,
+*Completado* o *Error*.
+
+- Mientras descarga verás el **porcentaje, la velocidad y el tiempo restante**
+- En playlists también se indica **qué canción va** (por ejemplo, *Canción 4 de 18*)
+- Puedes **cancelar** una descarga en curso o **reintentar** las que fallen
+- **Abrir carpeta** lleva directamente a tus MP3
+- **Limpiar terminadas** quita de la lista las descargas acabadas
+
+### 4. Ajusta a tu gusto
+
+Antes de añadir canciones puedes cambiar:
+
+- **Carpeta de salida** con el botón **Elegir** (se abre el selector de Windows)
+- **Calidad MP3**: 320, 192 o 128 kbps
+- **Carátula y etiquetas**: si lo dejas activado, el MP3 incluye la portada del vídeo,
+  el título y el artista
+
+Los ajustes se guardan y se recuerdan la próxima vez.
+
+### 5. Cierra cuando termines
+
+El botón de apagado (arriba a la derecha) detiene el servidor y libera el puerto. Si solo
+cierras la pestaña, la aplicación sigue en segundo plano; puedes volver a abrirla con el
+icono **YT2MP3** del escritorio.
+
+## ¿Dónde se guardan los MP3?
+
+Por defecto, en la carpeta **`Música descargada`** dentro de la propia carpeta del programa.
+Puedes cambiarla en cualquier momento con el botón **Elegir** de la interfaz.
+
+Los nombres de archivo se limpian automáticamente para que Windows no tenga problemas con
+caracteres no permitidos. En las playlists, los archivos se numeran para conservar el orden.
+
+## Actualizar
+
+YouTube cambia con frecuencia, así que yt-dlp necesita actualizarse de vez en cuando.
+Vuelve a ejecutar **`instalar.bat`**: actualizará las librerías sin repetir las descargas
+grandes (Python y FFmpeg) y volverá a crear los iconos.
+
+## Desinstalar
+
+No hay desinstalador porque la app vive en su propia carpeta:
+
+1. Borra la carpeta del proyecto (incluye el entorno y los MP3 si los guardaste ahí).
+2. Borra los iconos **YT2MP3** y **YT2MP3 (Terminal)** del escritorio.
+
+El resto del sistema queda intacto.
+
+## Problemas frecuentes
+
+**Al hacer doble clic en el icono no pasa nada**
+Espera unos segundos: la primera vez el servidor tarda en arrancar. Si sigue igual, abre
+`lanzar_app.bat` desde la carpeta del proyecto para ver el mensaje de error y revisa el
+archivo `yt2mp3.log`, que guarda todos los detalles.
+
+**Dice que falta FFmpeg**
+Cierra la app y vuelve a ejecutar `instalar.bat`. La conversión a MP3 necesita FFmpeg.
+
+**YouTube pide verificación ("Sign in to confirm you're not a bot")**
+YouTube limita algunas descargas automáticas según el vídeo y tu conexión. La app ya lo
+intenta sola: si el cliente normal falla, reintenta con un cliente alternativo de yt-dlp.
+
+Si el aviso sigue apareciendo:
+
+1. Espera unos minutos y vuelve a intentarlo (el bloqueo suele ser temporal).
+2. Actualiza con `instalar.bat` (YouTube cambia a menudo y yt-dlp se adapta).
+3. Como solución definitiva, exporta las cookies de YouTube a un archivo **`cookies.txt`**
+   en la carpeta del proyecto. Puedes usar una extensión del navegador como
+   *Get cookies.txt LOCALLY*: inicia sesión en YouTube, exporta las cookies y guarda el
+   archivo con ese nombre exacto junto a `app.py`. La app lo detectará automáticamente.
+   Ese archivo da acceso a tu cuenta: no lo compartas ni lo subas a internet (ya está
+   excluido de Git).
+
+**Dice que el vídeo no está disponible**
+Puede ser un vídeo privado, eliminado o bloqueado en tu país. El mensaje de la propia app
+indica el motivo concreto.
+
+**El navegador no se abre solo**
+Entra manualmente en [http://127.0.0.1:8123](http://127.0.0.1:8123) mientras la app está
+en marcha. Si ese puerto estuviera ocupado, la app usa el siguiente libre (8124, 8125…).
+
+**Windows Defender o el antivirus avisa**
+Es habitual con programas que descargan contenido de internet. Si confías en el proyecto,
+añade la carpeta a las exclusiones. El código es abierto y puedes revisarlo completo.
+
+## Privacidad
+
+La interfaz se sirve **solo en tu equipo** (`127.0.0.1`), no se abre a la red local ni a
+internet. No hay cuentas, analítica ni telemetría. Las únicas conexiones externas son las
+de YouTube (para descargar) y GitHub/python.org durante la instalación.
 
 ## Desarrollo
 
-Desde la raíz del proyecto, en PowerShell:
+Si prefieres ejecutar el proyecto a mano, sin el instalador:
 
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe yt2mp3.py
-.\.venv\Scripts\python.exe yt2mp3_gui.py
+```bash
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python app.py      # interfaz web en http://127.0.0.1:8123
+.venv\Scripts\python yt2mp3.py   # versión de terminal
 ```
 
-El backend forma argumentos para yt-dlp y supervisa el proceso para recoger progreso y permitir cancelación. La GUI usa Tkinter y ejecuta la cola en un hilo de trabajo para mantener la ventana receptiva. No se necesitan dependencias de interfaz adicionales.
+Requisitos: **Python 3.9+** y **FFmpeg** en el `PATH` o en la carpeta `ffmpeg\` del proyecto.
 
-## Pruebas
+La interfaz no necesita compilación: es HTML, CSS y JavaScript servidos por el propio
+backend (sin Node, sin npm). El backend usa solo la biblioteca estándar de Python y yt-dlp.
 
-Ejecuta la suite con el Python del entorno virtual:
+## Estructura
 
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-La suite cubre comandos y errores del backend, eventos de progreso en la GUI, apertura del destino y extracción de URL copiadas. Una prueba de integración genera un vídeo y audio sintéticos con FFmpeg, los sirve exclusivamente por HTTP en `localhost`, los convierte con yt-dlp y comprueba el MP3 y el progreso al 100 %. No accede a YouTube ni descarga contenido externo.
-
-## Archivos principales
-
-| Archivo | Función |
+| Archivo | Descripción |
 |---|---|
-| `yt2mp3.py` | Backend compartido y aplicación de terminal |
-| `yt2mp3_gui.py` | Interfaz gráfica, preferencias, cola y progreso |
-| `yt2mp3.bat` | Lanzador de terminal y entrada secundaria de GUI |
-| `yt2mp3-gui.bat` | Lanzador directo de la GUI |
-| `instalar.bat` | Preparación de dependencias y accesos de Windows |
-| `requirements.txt` | Dependencias Python |
-| `tests/` | Pruebas unitarias y de integración local |
-| `design/interfaz/` | Ficha UX y mockup de referencia |
-| `docs/status.md` | Estado y limitaciones conocidas |
+| `instalar.bat` | Instalador automático para Windows (dependencias + iconos) |
+| `app.py` | Servidor local de la interfaz web y API de descargas |
+| `downloader.py` | Lógica compartida con yt-dlp (analizar, descargar, progreso) |
+| `web/index.html` | Interfaz web |
+| `web/styles.css` | Estilos (temas oscuro y claro) |
+| `web/app.js` | Lógica de la interfaz (cola, vista previa, ajustes) |
+| `lanzar_app.bat` | Lanzador manual de la interfaz web |
+| `yt2mp3.py` | Versión de terminal |
+| `yt2mp3.bat` | Lanzador de la versión de terminal |
+| `requirements.txt` | Dependencias de Python (yt-dlp) |
+| `icon.ico` | Icono del acceso directo web |
+| `icon_terminal.ico` | Icono del acceso directo de terminal |
+| `cookies.txt` | Opcional: cookies de YouTube si la app pide verificación |
+| `docs/` | Capturas usadas en este README |
 
-## Limitaciones conocidas
+## Aviso legal
 
-- No se ha certificado compatibilidad con todas las versiones de Windows, redes o formatos que pueda entregar YouTube. yt-dlp y YouTube pueden cambiar; vuelve a ejecutar el instalador para actualizar yt-dlp.
-- La prueba automatizada valida el flujo completo con medio sintético local. No sustituye una prueba manual con una URL a la que tengas derecho de acceso.
-- Al cancelar, el proceso activo puede dejar un archivo parcial que puedes borrar manualmente.
-- El resumen cuenta URL/procesos solicitados; en una lista no representa necesariamente el total de canciones descargadas.
-- El instalador descarga Python y FFmpeg desde fuentes externas cuando hacen falta. Revisa `instalar.bat` antes de modificar esas fuentes.
+Descarga únicamente contenido propio, de dominio público o para el que tengas permiso.
+El uso de esta herramienta para descargar contenido protegido puede infringir los términos
+de servicio de YouTube y las leyes de propiedad intelectual de tu país. El proyecto no
+alberga ni distribuye contenido: solo automatiza una descarga que tú decides hacer.
 
 ## Licencia
 
-Este proyecto se distribuye bajo la licencia MIT; consulta [LICENSE](LICENSE). yt-dlp, FFmpeg y sus componentes se distribuyen bajo sus propias licencias.
+Consulta el archivo [LICENSE](LICENSE).
